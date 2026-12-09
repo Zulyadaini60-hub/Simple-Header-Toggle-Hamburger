@@ -1,0 +1,750 @@
+<!-- ============================================================ 
+     PAGE 1: portfolio.html 
+     ============================================================ --> 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Portfolio · MyPortfolio</title> 
+  <style> 
+    /* ===== 1. RESET & BASE ===== */ 
+    * { margin: 0; padding: 0; box-sizing: border-box; } 
+ 
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #f0f2f5; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      color: #333; 
+    } 
+ 
+    /* ===== 2. HEADER ===== */ 
+    .header { 
+      background: white; 
+      padding: 15px 20px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      position: relative; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
+      z-index: 200; 
+    } 
+ 
+    .logo { 
+      font-size: 24px; 
+      font-weight: bold; 
+      color: #333; 
+      text-decoration: none; 
+    } 
+ 
+    .controls { 
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+    } 
+ 
+    .toggle-btn { 
+      background: none; 
+      border: 2px solid #ddd; 
+      border-radius: 30px; 
+      padding: 6px 12px; 
+      font-size: 14px; 
+      cursor: pointer; 
+      transition: all 0.2s; 
+    } 
+ 
+    .toggle-btn.active { 
+      background: #007bff; 
+      color: white; 
+      border-color: #007bff; 
+    } 
+ 
+    .hamburger { 
+      display: none; 
+      flex-direction: column; 
+      gap: 5px; 
+      background: none; 
+      border: none; 
+      cursor: pointer; 
+      padding: 5px; 
+    } 
+ 
+    .hamburger span { 
+      width: 25px; 
+      height: 3px; 
+      background: #333; 
+      border-radius: 2px; 
+      transition: 0.3s; 
+    } 
+ 
+    .hamburger.active span:nth-child(1) { transform: translateY(8px) 
+rotate(45deg); } 
+    .hamburger.active span:nth-child(2) { opacity: 0; } 
+    .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(
+45deg); } 
+ 
+    .desktop-nav { display: none; } 
+ 
+    .desktop-nav ul { 
+      display: flex; 
+      list-style: none; 
+      gap: 25px; 
+    } 
+ 
+    .desktop-nav a { 
+      text-decoration: none; 
+      color: #333; 
+      font-size: 16px; 
+    } 
+ 
+    .desktop-nav a:hover, 
+    .desktop-nav a.active { color: #007bff; } 
+ 
+    .mobile-menu { 
+      display: none; 
+      position: absolute; 
+      top: 100%; 
+      left: 0; 
+      width: 100%; 
+      background: white; 
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1); 
+      z-index: 100; 
+    } 
+ 
+    .mobile-menu.open { display: block; } 
+ 
+    .mobile-menu ul { list-style: none; padding: 10px 0; } 
+ 
+    .mobile-menu li { border-bottom: 1px solid #eee; } 
+ 
+    .mobile-menu a { 
+      display: block; 
+      padding: 12px 20px; 
+      text-decoration: none; 
+      color: #333; 
+      font-size: 16px; 
+    } 
+ 
+    .mobile-menu a:hover { background: #f5f5f5; } 
+ 
+    @media (min-width: 768px) { 
+      .desktop-nav { display: block; } 
+      .hamburger { display: none; } 
+      .mobile-menu { display: none !important; } 
+    } 
+ 
+    @media (max-width: 767px) { 
+      .hamburger { display: flex; } 
+    } 
+ 
+    /* ===== 3. PAGE HERO ===== */ 
+    .page-hero { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+      color: white; 
+      padding: 60px 20px; 
+      text-align: center; 
+    } 
+ 
+    .page-hero h1 { 
+      font-size: 40px; 
+      margin-bottom: 10px; 
+    } 
+ 
+    .page-hero p { 
+      font-size: 18px; 
+      opacity: 0.9; 
+    } 
+ 
+    /* ===== 4. PORTFOLIO GRID ===== */ 
+    .portfolio-section { 
+      max-width: 1100px; 
+      margin: 0 auto; 
+      padding: 70px 20px; 
+    } 
+ 
+    .filter-buttons { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 10px; 
+      justify-content: center; 
+      margin-bottom: 40px; 
+    } 
+ 
+    .filter-btn { 
+      background: white; 
+      border: 2px solid #e2e8f0; 
+      border-radius: 30px; 
+      padding: 8px 20px; 
+      font-size: 14px; 
+      cursor: pointer; 
+      transition: all 0.2s; 
+      color: #475569; 
+    } 
+ 
+    .filter-btn:hover { 
+      border-color: #3b82f6; 
+      color: #3b82f6; 
+    } 
+ 
+    .filter-btn.active { 
+      background: #3b82f6; 
+      border-color: #3b82f6; 
+      color: white; 
+    } 
+ 
+    .portfolio-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+      gap: 25px; 
+    } 
+ 
+    .portfolio-card { 
+      background: white; 
+      border-radius: 14px; 
+      overflow: hidden; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); 
+      transition: transform 0.25s, box-shadow 0.25s; 
+    } 
+ 
+    .portfolio-card:hover { 
+      transform: translateY(-6px); 
+      box-shadow: 0 14px 28px rgba(0,0,0,0.1); 
+    } 
+ 
+    .portfolio-thumb { 
+      height: 200px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 60px; 
+      color: white; 
+    } 
+ 
+    .portfolio-thumb.gradient-1 { background: linear-gradient(135deg, #a5b4fc, 
+#818cf8); } 
+    .portfolio-thumb.gradient-2 { background: linear-gradient(135deg, #fbcfe8, 
+#f472b6); } 
+    .portfolio-thumb.gradient-3 { background: linear-gradient(135deg, #a7f3d0, 
+#34d399); } 
+    .portfolio-thumb.gradient-4 { background: linear-gradient(135deg, #fde68a, 
+#fbbf24); } 
+    .portfolio-thumb.gradient-5 { background: linear-gradient(135deg, #bfdbfe, 
+#60a5fa); } 
+    .portfolio-thumb.gradient-6 { background: linear-gradient(135deg, #ddd6fe, 
+#a78bfa); } 
+ 
+    .portfolio-info { 
+      padding: 20px; 
+    } 
+ 
+    .portfolio-info h3 { 
+      font-size: 18px; 
+      color: #1e293b; 
+      margin-bottom: 6px; 
+    } 
+ 
+    .portfolio-info p { 
+      font-size: 14px; 
+      color: #64748b; 
+      line-height: 1.5; 
+      margin-bottom: 12px; 
+    } 
+ 
+    .portfolio-tags { 
+      display: flex; 
+      gap: 6px; 
+      flex-wrap: wrap; 
+    } 
+ 
+    .portfolio-tag { 
+      background: #eef2ff; 
+      color: #4f46e5; 
+      font-size: 12px; 
+      padding: 4px 10px; 
+      border-radius: 20px; 
+      font-weight: bold; 
+    } 
+ 
+    /* ===== 5. FOOTER ===== */ 
+    .footer { 
+      background: #0f172a; 
+      color: #cbd5e1; 
+      padding: 40px 20px 20px; 
+      margin-top: auto; 
+    } 
+ 
+    .footer-inner { 
+      max-width: 1000px; 
+      margin: 0 auto; 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 40px; 
+      justify-content: space-between; 
+    } 
+ 
+    .footer-col { flex: 1 1 180px; } 
+ 
+    .footer-col h3 { 
+      color: white; 
+      font-size: 16px; 
+      margin-bottom: 15px; 
+    } 
+ 
+    .footer-col ul { list-style: none; } 
+ 
+    .footer-col li { margin-bottom: 8px; } 
+ 
+    .footer-col a { 
+      color: #cbd5e1; 
+      text-decoration: none; 
+      font-size: 14px; 
+      transition: color 0.2s; 
+    } 
+ 
+    .footer-col a:hover { color: white; } 
+ 
+    .footer-col.about { flex: 2 1 260px; } 
+ 
+    .footer-col.about p { 
+      font-size: 14px; 
+      line-height: 1.6; 
+      color: #94a3b8; 
+    } 
+ 
+    .footer-bottom { 
+      max-width: 1000px; 
+      margin: 30px auto 0; 
+      padding-top: 20px; 
+      border-top: 1px solid #334155; 
+      display: flex; 
+      flex-wrap: wrap; 
+      justify-content: space-between; 
+      align-items: center; 
+      gap: 10px; 
+      font-size: 13px; 
+      color: #94a3b8; 
+    } 
+ 
+    .footer-social { display: flex; gap: 15px; } 
+ 
+    .footer-social a { 
+      color: #94a3b8; 
+      text-decoration: none; 
+      transition: color 0.2s; 
+    } 
+ 
+    .footer-social a:hover { color: white; } 
+ 
+    /* ===== 6. FAB ===== */ 
+    .fab-container { 
+      position: fixed; 
+      bottom: 30px; 
+      right: 30px; 
+      z-index: 999; 
+    } 
+ 
+    .fab-main { 
+      width: 60px; 
+      height: 60px; 
+      border-radius: 50%; 
+      background: #25D366; 
+      color: white; 
+      border: none; 
+      font-size: 28px; 
+      cursor: pointer; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25); 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      transition: transform 0.3s, background 0.3s; 
+      position: relative; 
+      z-index: 2; 
+    } 
+ 
+    .fab-main:hover { transform: scale(1.08); } 
+ 
+    .fab-main.open { 
+      background: #333; 
+      transform: rotate(45deg); 
+    } 
+ 
+    .fab-option { 
+      position: absolute; 
+      width: 50px; 
+      height: 50px; 
+      border-radius: 50%; 
+      color: white; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 22px; 
+      text-decoration: none; 
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2); 
+      opacity: 0; 
+      visibility: hidden; 
+      transform: scale(0.5); 
+      transition: all 0.3s ease; 
+      bottom: 5px; 
+      right: 5px; 
+    } 
+ 
+    .fab-container.open .fab-option { 
+      opacity: 1; 
+      visibility: visible; 
+      transform: scale(1); 
+    } 
+ 
+    .fab-container.open .fab-option.instagram { 
+      bottom: 75px; 
+      right: 5px; 
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, 
+#bc1888); 
+    } 
+ 
+    .fab-container.open .fab-option.whatsapp { 
+      bottom: 135px; 
+      right: 5px; 
+      background: #25D366; 
+    } 
+ 
+    .fab-option .label { 
+      position: absolute; 
+      right: 60px; 
+      background: rgba(0,0,0,0.75); 
+      color: white; 
+      padding: 4px 10px; 
+      border-radius: 6px; 
+      font-size: 12px; 
+      white-space: nowrap; 
+      opacity: 0; 
+      transition: opacity 0.2s; 
+      pointer-events: none; 
+    } 
+ 
+    .fab-container.open .fab-option:hover .label { opacity: 1; } 
+ 
+    /* ===== 7. RESPONSIVE ===== */ 
+    @media (max-width: 600px) { 
+      .page-hero h1 { font-size: 28px; } 
+      .page-hero p { font-size: 16px; } 
+ 
+      .footer-inner { flex-direction: column; gap: 25px; } 
+      .footer-bottom { flex-direction: column; text-align: center; } 
+ 
+      .fab-container { bottom: 20px; right: 20px; } 
+      .fab-main { width: 55px; height: 55px; font-size: 24px; } 
+      .fab-option { width: 45px; height: 45px; font-size: 20px; } 
+    } 
+
+    body.dark { background: #0f172a; color: #e2e8f0; }
+    body.dark .header,
+    body.dark .mobile-menu,
+    body.dark .portfolio-card { background: #1e293b; }
+    body.dark .logo,
+    body.dark .desktop-nav a,
+    body.dark .mobile-menu a { color: #e2e8f0; }
+    body.dark .hamburger span { background: #e2e8f0; }
+    body.dark .portfolio-info h3 { color: #e2e8f0; }
+    body.dark .portfolio-info p { color: #cbd5e1; }
+    body.dark .filter-btn { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+    body.dark .filter-btn.active { background: #3b82f6; border-color: #3b82f6; color: white; }
+
+    :focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+  </style> 
+</head> 
+<body> 
+ 
+  <!-- ===== HEADER ===== --> 
+  <header class="header"> 
+    <a href="index.html" class="logo">MyPortfolio</a> 
+ 
+    <nav class="desktop-nav"> 
+      <ul> 
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="portfolio.html" class="active">Portfolio</a></li> 
+        <li><a href="services.html">Services</a></li> 
+        <li><a href="#contact">Contact</a></li> 
+      </ul> 
+    </nav> 
+ 
+    <div class="controls"> 
+      <button class="toggle-btn" id="toggleBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false">🌙 Dark</button> 
+      <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"> 
+        <span></span><span></span><span></span> 
+      </button> 
+    </div> 
+ 
+    <nav class="mobile-menu" id="mobileMenu"> 
+      <ul> 
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="portfolio.html">Portfolio</a></li> 
+        <li><a href="services.html">Services</a></li> 
+        <li><a href="#contact">Contact</a></li> 
+      </ul> 
+    </nav> 
+  </header> 
+ 
+  <!-- ===== MAIN ===== --> 
+  <main> 
+ 
+    <section class="page-hero"> 
+      <h1>My Portfolio</h1> 
+      <p>A collection of projects I've built — from beginner exercises to real
+world apps.</p> 
+    </section> 
+ 
+    <section class="portfolio-section"> 
+      <!-- Filter buttons --> 
+      <div class="filter-buttons"> 
+        <button class="filter-btn active" data-filter="all">All</button> 
+        <button class="filter-btn" data-filter="web">Web</button> 
+        <button class="filter-btn" data-filter="app">App</button> 
+        <button class="filter-btn" data-filter="design">Design</button> 
+      </div> 
+ 
+      <!-- Portfolio grid --> 
+      <div class="portfolio-grid"> 
+ 
+        <div class="portfolio-card" data-category="web"> 
+          <div class="portfolio-thumb gradient-1">🛒</div> 
+          <div class="portfolio-info"> 
+            <h3>Simple Shop</h3> 
+            <p>A clean e-commerce layout with product cards and a cart UI.</p> 
+            <div class="portfolio-tags"> 
+              <span class="portfolio-tag">HTML</span> 
+              <span class="portfolio-tag">CSS</span> 
+            </div> 
+          </div> 
+        </div> 
+ 
+        <div class="portfolio-card" data-category="app"> 
+          <div class="portfolio-thumb gradient-2">📝</div> 
+          <div class="portfolio-info"> 
+            <h3>To-Do App</h3> 
+            <p>A beginner-friendly task manager with add, delete, and 
+filters.</p> 
+            <div class="portfolio-tags"> 
+              <span class="portfolio-tag">JavaScript</span> 
+            </div> 
+          </div> 
+        </div> 
+ 
+        <div class="portfolio-card" data-category="app"> 
+          <div class="portfolio-thumb gradient-3">🌤️</div> 
+          <div class="portfolio-info"> 
+            <h3>Weather App</h3> 
+            <p>A simple weather dashboard that fetches live data from an API.</p> 
+            <div class="portfolio-tags"> 
+              <span class="portfolio-tag">API</span> 
+              <span class="portfolio-tag">JS</span> 
+            </div> 
+          </div> 
+        </div> 
+ 
+        <div class="portfolio-card" data-category="design"> 
+          <div class="portfolio-thumb gradient-4">🎨</div> 
+          <div class="portfolio-info"> 
+            <h3>Brand Redesign</h3> 
+            <p>A visual identity refresh with logo, colors, and typography.</p> 
+            <div class="portfolio-tags"> 
+              <span class="portfolio-tag">Design</span> 
+            </div> 
+          </div> 
+        </div> 
+ 
+        <div class="portfolio-card" data-category="web"> 
+          <div class="portfolio-thumb gradient-5">📰</div> 
+          <div class="portfolio-info"> 
+            <h3>Blog Layout</h3> 
+            <p>A responsive blog template with clean typography and cards.</p> 
+            <div class="portfolio-tags"> 
+              <span class="portfolio-tag">HTML</span> 
+              <span class="portfolio-tag">CSS</span> 
+            </div> 
+          </div> 
+        </div> 
+ 
+        <div class="portfolio-card" data-category="app"> 
+          <div class="portfolio-thumb gradient-6">🎵</div> 
+          <div class="portfolio-info"> 
+            <h3>Music Player</h3> 
+            <p>A mini audio player with play, pause, and track list.</p> 
+            <div class="portfolio-tags"> 
+              <span class="portfolio-tag">JavaScript</span> 
+            </div> 
+          </div> 
+        </div> 
+ 
+      </div> 
+    </section> 
+ 
+  </main> 
+ 
+  <!-- ===== FOOTER ===== --> 
+  <footer class="footer" id="contact"> 
+    <div class="footer-inner"> 
+      <div class="footer-col about"> 
+        <h3>About</h3> 
+        <p>A simple portfolio built with plain HTML and CSS — perfect for 
+learning the basics of web design.</p> 
+      </div> 
+      <div class="footer-col"> 
+        <h3>Quick Links</h3> 
+        <ul> 
+          <li><a href="index.html">Home</a></li> 
+          <li><a href="portfolio.html">Portfolio</a></li> 
+          <li><a href="services.html">Services</a></li> 
+          <li><a href="#contact">Contact</a></li> 
+        </ul> 
+      </div> 
+      <div class="footer-col"> 
+        <h3>Resources</h3> 
+        <ul> 
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">HTML Guide</a></li> 
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">CSS Guide</a></li> 
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">JS Basics</a></li> 
+          <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">FAQ</a></li> 
+        </ul> 
+      </div> 
+      <div class="footer-col"> 
+        <h3>Contact</h3> 
+        <ul> 
+          <li>📍 123 Main Street</li> 
+          <li>📧 hello@example.com</li> 
+          <li>📞 (555) 123-4567</li> 
+        </ul> 
+      </div> 
+    </div> 
+    <div class="footer-bottom"> 
+      <p>© 2025 MyPortfolio. All rights reserved.</p> 
+      <div class="footer-social"> 
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a> 
+        <a href="https://x.com/" target="_blank" rel="noopener noreferrer">Twitter</a> 
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a> 
+      </div> 
+    </div> 
+  </footer> 
+ 
+  <!-- ===== FAB ===== --> 
+  <div class="fab-container" id="fabContainer"> 
+    <a href="https://wa.me/1234567890" target="_blank" class="fab-option 
+whatsapp" aria-label="Chat on WhatsApp"> 
+      💬 <span class="label">WhatsApp</span> 
+    </a> 
+    <a href="https://instagram.com/yourhandle" target="_blank" class="fab-option 
+instagram" aria-label="Visit Instagram"> 
+      📸 <span class="label">Instagram</span> 
+    </a> 
+    <button class="fab-main" id="fabMain" type="button" aria-label="Open contact options" aria-expanded="false">+</button> 
+  </div> 
+ 
+  <!-- ===== JAVASCRIPT ===== --> 
+  <script> 
+    // --- Header --- 
+    const hamburgerBtn = document.getElementById('hamburgerBtn'); 
+    const mobileMenu = document.getElementById('mobileMenu'); 
+    const toggleBtn = document.getElementById('toggleBtn'); 
+ 
+    hamburgerBtn.addEventListener('click', function() { 
+      const isOpen = mobileMenu.classList.toggle('open'); 
+      hamburgerBtn.classList.toggle('active', isOpen); 
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen)); 
+    }); 
+ 
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    const applyTheme = function(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      toggleBtn.classList.toggle('active', isDark);
+      toggleBtn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      toggleBtn.setAttribute('aria-pressed', String(isDark));
+    };
+    applyTheme(savedTheme === 'dark');
+
+    toggleBtn.addEventListener('click', function() { 
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark);
+    }); 
+ 
+    document.querySelectorAll('.mobile-menu a').forEach(function(link) { 
+      link.addEventListener('click', function() { 
+        hamburgerBtn.classList.remove('active'); 
+        mobileMenu.classList.remove('open'); 
+        hamburgerBtn.setAttribute('aria-expanded', 'false'); 
+      }); 
+    }); 
+ 
+    window.addEventListener('resize', function() { 
+      if (window.innerWidth >= 768) { 
+        hamburgerBtn.classList.remove('active'); 
+        mobileMenu.classList.remove('open'); 
+        hamburgerBtn.setAttribute('aria-expanded', 'false'); 
+      } 
+    }); 
+ 
+    // --- FAB --- 
+    const fabContainer = document.getElementById('fabContainer'); 
+    const fabMain = document.getElementById('fabMain'); 
+ 
+    fabMain.addEventListener('click', function(e) { 
+      e.stopPropagation(); 
+      const isOpen = fabContainer.classList.toggle('open'); 
+      fabMain.classList.toggle('open', isOpen); 
+      fabMain.setAttribute('aria-expanded', String(isOpen)); 
+    }); 
+ 
+    document.addEventListener('click', function(event) { 
+      if (!fabContainer.contains(event.target)) { 
+        fabContainer.classList.remove('open'); 
+        fabMain.classList.remove('open'); 
+        fabMain.setAttribute('aria-expanded', 'false'); 
+      } 
+    }); 
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        hamburgerBtn.classList.remove('active');
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        fabContainer.classList.remove('open');
+        fabMain.classList.remove('open');
+        fabMain.setAttribute('aria-expanded', 'false');
+      }
+    });
+ 
+    // --- Portfolio filter (simple show/hide) --- 
+    const filterButtons = document.querySelectorAll('.filter-btn'); 
+    const portfolioCards = document.querySelectorAll('.portfolio-card'); 
+ 
+    filterButtons.forEach(function(button) {
+      button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
+    });
+
+    filterButtons.forEach(function(btn) { 
+      btn.addEventListener('click', function() { 
+        // remove active from all buttons 
+        filterButtons.forEach(function(b) { 
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        }); 
+        btn.classList.add('active'); 
+        btn.setAttribute('aria-pressed', 'true');
+ 
+        const filter = btn.getAttribute('data-filter'); 
+ 
+        portfolioCards.forEach(function(card) { 
+const category = card.getAttribute('data-category'); 
+if (filter === 'all' || category === filter) { 
+card.style.display = 'block'; 
+} else { 
+card.style.display = 'none'; 
+} 
+}); 
+}); 
+}); 
+</script> 
+</body> 
+</html> 

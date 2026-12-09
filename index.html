@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Header + Toggle + Hamburger</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <!-- HEADER -->
+     <header>
+        <!-- Logo (left) -->
+         <img class="logo" src="img/4eons_sun_logo (1).png" alt="4eons" height="32">
+
+         <!-- Desktop navigation (center) --> 
+          <nav class="desktop-nav">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <!-- Right controls (toggle + hamburger) -->
+           <div class="controls">
+            <!-- Toggle button (theme demo) -->
+            <button class="toggle-btn" id="toggleBtn" type="button">Dark</button>
+
+            <!-- Hamburger button (mobile only) -->
+            <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+           </div>
+
+           <!-- Mobile menu (dropdown) -->
+           <nav class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+           </nav>
+     </header>
+
+
+    <!-- ===== MAIN BODY ===== -->  
+     <main>
+        <!-- HERO -->
+            <section class="hero">      
+                <h1>Hi, I'm Zulyadaini </h1>
+                <p>Web Developer &amp; Designer — I build clean, simple websites.</p>
+                    <a href="#projects" class="hero-btn">View My Work</a>
+            </section>    
+            
+        <!-- ABOUT -->
+            <section class="about" id="about">
+            <div class="about-img"><img src="img/WhatsApp Image 2026-12-08 at 5.23.14 PM.jpeg" alt="" width="300" style="border-radius: 50%;"></div>      
+            <div class="about-text">        
+                <h2>About Me</h2>        
+                <p>         
+                     I'm a passionate web developer who loves turning ideas into reality.          
+                     I enjoy teaching others how to code and building projects that make          
+                     life a little easier.        
+                </p>        
+                <p>          
+                    When I'm not coding, you'll find me reading, hiking, or experimenting          
+                    with new design trends. I believe in learning by doing — which is why          
+                    every project I build teaches me something new.        
+                </p>      
+            </div>    
+        </section>    
+        
+        <!-- SKILLS -->    
+         <section class="skills" id="skills">      
+            <div class="skills-inner">        
+                <h2>My Skills</h2>        
+                <div class="skills-grid">          
+                    <div class="skill-card">            
+                        <div class="icon"> </div>            
+                        <h3>HTML</h3>            
+                        <p>Structure &amp; semantics</p>          
+                    </div>          
+                    <div class="skill-card">            
+                        <div class="icon"> </div>            
+                        <h3>CSS</h3>            
+                        <p>Styling &amp; layout</p>          
+                    </div>          
+                    <div class="skill-card">            
+                        <div class="icon"> </div>            
+                        <h3>JavaScript</h3>            
+                        <p>Interactivity</p>          
+                    </div>          
+                    <div class="skill-card">            
+                        <div class="icon"> </div>            
+                        <h3>Responsive</h3>            
+                        <p>Mobile-first design</p>          
+                    </div>        
+                </div>      
+            </div>    
+        </section>    
+        
+        <!-- PROJECTS -->    
+         <section class="projects" id="projects">      
+            <h2>My Projects</h2>      
+            <div class="projects-grid">        
+                <div class="project-card">          
+                    <div class="project-thumb"> </div>          
+                    <div class="project-info">            
+                        <h3>Simple Shop</h3>            
+                        <p>A clean e-commerce layout with product cards and a cart UI.</p>            
+                        <span class="project-tag">HTML / CSS</span> 
+                    </div>          
+                </div>        
+                <div class="project-card">
+                    <div class="project-thumb"> </div>
+                    <div class="project-info">            
+                        <h3>To-Do App</h3>
+                        <p>A beginner-friendly task manager with add, delete, and filters.</p>
+                        <span class="project-tag">JavaScript</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-thumb"> </div>
+                    <div class="project-info">
+                        <h3>Weather App</h3>            
+                        <p>A simple weather dashboard that fetches live data from an API.</p>            
+                        <span class="project-tag">API / JS</span>          
+                    </div>        
+                </div>      
+            </div>
+        </section>    
+
+        <!-- SERVICES -->
+        <section class="services" id="services">
+            <div class="services-inner">
+                <h2>My Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">🌐</div>
+                        <h3>Website Design</h3>
+                        <p>Clean, modern websites for portfolios, blogs, and small businesses.</p>
+                        <span class="service-price">From $299</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">⚡</div>
+                        <h3>JavaScript Development</h3>
+                        <p>Interactive features, forms, filters, and simple web applications.</p>
+                        <span class="service-price">From $499</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">📱</div>
+                        <h3>Responsive Design</h3>
+                        <p>Layouts that look great on phones, tablets, and desktop screens.</p>
+                        <span class="service-price">From $199</span>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">🎨</div>
+                        <h3>UI/UX Consulting</h3>
+                        <p>Clear recommendations to improve usability and conversions.</p>
+                        <span class="service-price">From $149</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CONTACT -->    
+         <section class="contact" id="contact">      
+            <h2>Let's Work Together</h2>      
+            <p>Have a project in mind? I'd love to hear about it.</p>      
+            <a href="mailto:hello@example.com" class="contact-btn" target="_blank" rel="noopener noreferrer">Get In Touch</a>    
+        </section>  
+    </main>  
+    
+    <!-- ===== FOOTER ===== -->  
+     <footer class="footer">    
+        <div class="footer-inner">      
+            <div class="footer-col about">        
+                <h3>About</h3>        
+                <p>          
+                    A simple portfolio built with plain HTML and CSS — perfect for          
+                    learning the basics of web design.        
+                </p>      
+            </div>      
+            <div class="footer-col">        
+                <h3>Quick Links</h3>        
+                <ul>          
+                    <li><a href="#about">About</a></li>          
+                    <li><a href="#skills">Skills</a></li>          
+                    <li><a href="#projects">Projects</a></li>          
+                    <li><a href="#contact">Contact</a></li>        
+                </ul>      
+            </div>      
+            <div class="footer-col">        
+                <h3>Resources</h3>        
+                <ul>          
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">HTML Guide</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">CSS Guide</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">JS Basics</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">FAQ</a></li>
+                </ul>      
+            </div>      
+            <div class="footer-col">        
+                <h3>Contact</h3>        
+                <ul>          
+                    <li>hello@example.com</li> 
+                    <li>(555) 123-4567</li>          
+                    <li> 123 Main Street</li> 
+                </ul>      
+            </div>    
+        </div>    
+        <div class="footer-bottom">      
+            <p>© 2025 MyPortfolio. All rights reserved.</p>      
+            <div class="footer-social">        
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://x.com/" target="_blank" rel="noopener noreferrer">Twitter</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>    
+        </div>  
+    </footer>
+</body>
+</html>
