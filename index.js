@@ -63,3 +63,21 @@ if (hamburgerBtn && mobileMenu) {
     }
   });
 }
+
+ // --- FAB: open/close the floating action button ---     
+const fabContainer = document.getElementById('fabContainer');     
+const fabMain = document.getElementById('fabMain');
+
+fabMain.addEventListener('click', function(e) {      
+ e.stopPropagation();                 // prevent document click from closing immediately 
+ fabContainer.classList.toggle('open'); 
+ fabMain.classList.toggle('open'); 
+}); 
+
+// Close FAB when clicking outside of it 
+document.addEventListener('click', function(event) { 
+ if (!fabContainer.contains(event.target)) { 
+  fabContainer.classList.remove('open'); 
+  fabMain.classList.remove('open'); 
+ } 
+}); 
